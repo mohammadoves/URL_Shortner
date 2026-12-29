@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Linkwell — URL shortener</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/">linkwell<span>.</span></a>
+        <div id="accountArea" class="account-area"></div>
+      </header>
+
+      <section id="authView" class="auth-layout">
+        <div class="intro">
+          <div class="eyebrow">YOUR LINKS, IN GOOD COMPANY</div>
+          <h1>Short links.<br><span>Clear insights.</span></h1>
+          <p>Make memorable links, manage every redirect, and see what gets clicked.</p>
+        </div>
+        <form id="authForm" class="card auth-card">
+          <div class="switcher">
+            <button type="button" class="switch active" data-mode="login">Sign in</button>
+            <button type="button" class="switch" data-mode="register">Create account</button>
+          </div>
+          <h2 id="authTitle">Welcome back</h2>
+          <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required></label>
+          <button class="button primary wide" type="submit" id="authSubmit">Sign in</button>
+          <p class="form-message" id="authMessage" role="status"></p>
+        </form>
+      </section>
+
+      <section id="dashboard" class="hidden">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow">LINK DASHBOARD</div>
+            <h1>Your links, <span>at a glance.</span></h1>
+          </div>
+          <div class="stat-card"><strong id="totalClicks">0</strong><span>total clicks</span></div>
+        </div>
+
+        <form id="createForm" class="card create-card">
+          <div class="section-title"><div><h2>Create a short link</h2><p>Paste a destination and give it a custom name if you like.</p></div></div>
+          <div class="create-fields">
+            <label class="destination-field">Destination URL<input name="destinationUrl" type="url" placeholder="https://your-site.com/a/very/long/link" required></label>
+            <label class="alias-field">Custom code <span>(optional)</span><div class="alias-input"><span>/</span><input name="customCode" maxlength="32" placeholder="my-link"></div></label>
+            <button type="submit" class="button primary create-button">Shorten link <span>↗</span></button>
+          </div>
+          <p class="form-message" id="createMessage" role="status"></p>
+        </form>
+
+        <div class="links-heading"><div><h2>All links</h2><span id="linkCount" class="count-pill">0</span></div><button id="refreshButton" class="button quiet" type="button">Refresh</button></div>
+        <div id="linksList" class="links-list"></div>
+        <div id="emptyState" class="card empty-state hidden"><div class="empty-icon">↗</div><h3>Your next great link starts here</h3><p>Create a short URL and it’ll show up here with its click activity.</p></div>
+      </section>
+      <footer>Built for links worth sharing.</footer>
+    </main>
+    <dialog id="analyticsDialog" class="analytics-dialog">
+      <div class="dialog-header"><div><div class="eyebrow">PERFORMANCE</div><h2>Link analytics</h2></div><button id="closeDialog" class="icon-button" aria-label="Close">×</button></div>
+      <div id="analyticsContent"></div>
+    </dialog>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
